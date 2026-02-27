@@ -1,0 +1,95 @@
+:root {
+  /* Core Shell Colors (Deep Space Default) */
+  --claw-50: #f0f9ff;
+  --claw-100: #e0f2fe;
+  --claw-200: #bae6fd;
+  --claw-300: #7dd3fc;
+  --claw-400: #38bdf8;
+  --claw-500: #0ea5e9;
+  --claw-600: #0284c7;
+  --claw-700: #0369a1;
+  --claw-800: #075985;
+  --claw-900: #0c4a6e;
+  --claw-950: #082f49;
+
+  /* Glassmorphism */
+  --glass-light: rgba(255, 255, 255, 0.03);
+  --glass-medium: rgba(255, 255, 255, 0.06);
+  --glass-heavy: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 12px;
+
+  /* Surface */
+  --surface-primary: #0f172a;
+  --surface-secondary: #1e293b;
+  --surface-elevated: #334155;
+
+  /* Accents */
+  --accent-primary: #0ea5e9;
+  --accent-secondary: #8b5cf6;
+  --accent-glow: rgba(14, 165, 233, 0.4);
+
+  /* Background */
+  --background-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --background-color: #0f172a;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+}
+
+/* Theme Classes */
+.theme-deep-space {
+  --accent-primary: #0ea5e9; /* Cyan */
+  --accent-secondary: #8b5cf6; /* Violet */
+  --background-color: #0f172a;
+}
+
+.theme-cyber-neon {
+  --accent-primary: #ff00ff; /* Hot Pink */
+  --accent-secondary: #00ffff; /* Electric Blue */
+  --background-color: #000000;
+  --surface-primary: #121212;
+}
+
+.theme-ocean-depths {
+  --accent-primary: #7fffd4; /* Aquamarine */
+  --accent-secondary: #00ffff; /* Cyan */
+  --background-color: #001f3f;
+  --surface-primary: #002b55;
+}
+
+.theme-ember-forge {
+  --accent-primary: #ffbf00; /* Amber */
+  --accent-secondary: #ff4500; /* Red */
+  --background-color: #2b0a00;
+  --surface-primary: #4a1500;
+}
+
+/* Utilities */
+.glass-panel {
+  background: var(--glass-medium);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.glass-card {
+  background: var(--glass-light);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  background: var(--glass-medium);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

@@ -66,6 +66,16 @@ import { buildExternalLinkRel, EXTERNAL_LINK_TARGET } from "./external-link.ts";
 import { icons } from "./icons.ts";
 import { normalizeBasePath, TAB_GROUPS, subtitleForTab, titleForTab } from "./navigation.ts";
 import { renderAgents } from "./views/agents.ts";
+import { renderDashboard } from "./views/dashboard.ts";
+import { renderTaskBoard } from "./views/task-board.ts";
+import { renderContentPipeline } from "./views/content-pipeline.ts";
+import { renderCalendar } from "./views/calendar.ts";
+import { renderMemoryBank } from "./views/memory-bank.ts";
+import { renderTeamStructure } from "./views/team-structure.ts";
+import { renderDigitalOffice } from "./views/digital-office.ts";
+import { renderShellSelector } from "./views/shell-selector.ts";
+import { renderClawManager } from "./views/claw-manager.ts";
+import { renderSetupWizard } from "./views/setup-wizard.ts";
 import { renderChannels } from "./views/channels.ts";
 import { renderChat } from "./views/chat.ts";
 import { renderConfig } from "./views/config.ts";
@@ -324,6 +334,66 @@ export function renderApp(state: AppViewState) {
             ${isChat ? renderChatControls(state) : nothing}
           </div>
         </section>
+
+        ${
+          state.tab === "dashboard"
+            ? renderDashboard(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "taskBoard"
+            ? renderTaskBoard(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "contentPipeline"
+            ? renderContentPipeline(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "calendar"
+            ? renderCalendar(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "memoryBank"
+            ? renderMemoryBank(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "teamStructure"
+            ? renderTeamStructure(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "digitalOffice"
+            ? renderDigitalOffice(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "shellThemes"
+            ? renderShellSelector(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "clawManager"
+            ? renderClawManager(state)
+            : nothing
+        }
+
+        ${
+          state.tab === "setupWizard"
+            ? renderSetupWizard(state)
+            : nothing
+        }
 
         ${
           state.tab === "overview"
