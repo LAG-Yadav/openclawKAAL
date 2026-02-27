@@ -87,6 +87,11 @@ export function withWhatsAppPrefix(number: string): string {
 export function normalizeE164(number: string): string {
   const withoutPrefix = number.replace(/^whatsapp:/, "").trim();
   const digits = withoutPrefix.replace(/[^\d+]/g, "");
+  // Ensure we actually have digits, otherwise we might match empty strings or just "+"
+  const pureDigits = digits.replace(/\D/g, "");
+  if (!pureDigits) {
+    throw new Error(`Invalid phone number: ${number}`);
+  }
   if (digits.startsWith("+")) {
     return `+${digits.slice(1)}`;
   }
@@ -108,7 +113,14 @@ export function isSelfChatMode(
   if (!Array.isArray(allowFrom) || allowFrom.length === 0) {
     return false;
   }
-  const normalizedSelf = normalizeE164(selfE164);
+
+  let normalizedSelf: string;
+  try {
+    normalizedSelf = normalizeE164(selfE164);
+  } catch {
+    return false;
+  }
+
   return allowFrom.some((n) => {
     if (n === "*") {
       return false;
