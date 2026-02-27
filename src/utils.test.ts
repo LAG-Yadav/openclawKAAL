@@ -6,6 +6,7 @@ import {
   assertWebChannel,
   CONFIG_DIR,
   ensureDir,
+  isSelfChatMode,
   jidToE164,
   normalizeE164,
   normalizePath,
@@ -85,10 +86,38 @@ describe("normalizeE164 & toWhatsappJid", () => {
     expect(toWhatsappJid("whatsapp:+555 123 4567")).toBe("5551234567@s.whatsapp.net");
   });
 
+  it("throws error for non-numeric input", () => {
+    expect(() => normalizeE164("foo")).toThrow("Invalid phone number: foo");
+    expect(() => normalizeE164("")).toThrow("Invalid phone number: ");
+    expect(() => normalizeE164("+")).toThrow("Invalid phone number: +");
+  });
+
   it("preserves existing JIDs", () => {
     expect(toWhatsappJid("123456789-987654321@g.us")).toBe("123456789-987654321@g.us");
     expect(toWhatsappJid("whatsapp:123456789-987654321@g.us")).toBe("123456789-987654321@g.us");
     expect(toWhatsappJid("1555123@s.whatsapp.net")).toBe("1555123@s.whatsapp.net");
+  });
+});
+
+describe("isSelfChatMode", () => {
+  it("returns true for matching numbers", () => {
+    expect(isSelfChatMode("+15551234567", ["+15551234567"])).toBe(true);
+    expect(isSelfChatMode("whatsapp:+15551234567", ["+15551234567"])).toBe(true);
+    expect(isSelfChatMode("+15551234567", ["whatsapp:+15551234567"])).toBe(true);
+  });
+
+  it("returns false for non-matching numbers", () => {
+    expect(isSelfChatMode("+15551234567", ["+15559876543"])).toBe(false);
+  });
+
+  it("returns false for non-numeric/invalid inputs (regression test)", () => {
+    expect(isSelfChatMode("foo", ["bar"])).toBe(false);
+    expect(isSelfChatMode("", [""])).toBe(false);
+    expect(isSelfChatMode("+", ["+"])).toBe(false);
+  });
+
+  it("handles mixed valid and invalid allowFrom", () => {
+    expect(isSelfChatMode("+15551234567", ["foo", "+15551234567"])).toBe(true);
   });
 });
 

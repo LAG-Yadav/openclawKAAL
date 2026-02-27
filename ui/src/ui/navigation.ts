@@ -5,7 +5,16 @@ export const TAB_GROUPS = [
   { label: "chat", tabs: ["chat"] },
   {
     label: "control",
-    tabs: ["overview", "channels", "instances", "sessions", "usage", "cron"],
+    tabs: [
+      "dashboard",
+      "taskBoard",
+      "overview",
+      "channels",
+      "instances",
+      "sessions",
+      "usage",
+      "cron",
+    ],
   },
   { label: "agent", tabs: ["agents", "skills", "nodes"] },
   { label: "settings", tabs: ["config", "debug", "logs"] },
@@ -14,6 +23,16 @@ export const TAB_GROUPS = [
 export type Tab =
   | "agents"
   | "overview"
+  | "dashboard" // New
+  | "taskBoard" // New
+  | "contentPipeline" // New
+  | "calendar" // New
+  | "memoryBank" // New
+  | "teamStructure" // New
+  | "digitalOffice" // New
+  | "shellThemes" // New
+  | "clawManager" // New
+  | "setupWizard" // New
   | "channels"
   | "instances"
   | "sessions"
@@ -29,6 +48,16 @@ export type Tab =
 const TAB_PATHS: Record<Tab, string> = {
   agents: "/agents",
   overview: "/overview",
+  dashboard: "/dashboard", // New
+  taskBoard: "/tasks", // New
+  contentPipeline: "/content", // New
+  calendar: "/calendar", // New
+  memoryBank: "/memory", // New
+  teamStructure: "/team", // New
+  digitalOffice: "/office", // New
+  shellThemes: "/shells", // New
+  clawManager: "/claws", // New
+  setupWizard: "/wizard", // New
   channels: "/channels",
   instances: "/instances",
   sessions: "/sessions",
@@ -131,6 +160,26 @@ export function iconForTab(tab: Tab): IconName {
       return "messageSquare";
     case "overview":
       return "barChart";
+    case "dashboard":
+      return "layoutDashboard"; // New
+    case "taskBoard":
+      return "kanbanSquare"; // New
+    case "contentPipeline":
+      return "layers"; // New
+    case "calendar":
+      return "calendar"; // New
+    case "memoryBank":
+      return "brain"; // New
+    case "teamStructure":
+      return "users"; // New
+    case "digitalOffice":
+      return "monitor"; // New
+    case "shellThemes":
+      return "palette"; // New
+    case "clawManager":
+      return "cpu"; // New
+    case "setupWizard":
+      return "rocket"; // New
     case "channels":
       return "link";
     case "instances":
@@ -157,9 +206,11 @@ export function iconForTab(tab: Tab): IconName {
 }
 
 export function titleForTab(tab: Tab) {
+  if (tab === "dashboard") return "Dashboard"; // Fallback until i18n updated
   return t(`tabs.${tab}`);
 }
 
 export function subtitleForTab(tab: Tab) {
+  if (tab === "dashboard") return "Mission Control"; // Fallback until i18n updated
   return t(`subtitles.${tab}`);
 }
